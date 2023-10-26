@@ -22,7 +22,7 @@ cd magic-trace
 
 4. Install dependencies
 ```sh
-opam install ocamlformat
+opam install ocamlformat.0.24.1
 opam install ./magic-trace.opam --deps-only
 ```
 
