@@ -8,6 +8,7 @@
     - [About](./About-the-UI)
     - [Setting up a local copy](./Setting-up-a-local-copy-of-the-UI)
   - [Compiling code for maximum compatibility with magic-trace](./Compiling-code-for-maximum-compatibility-with-magic-trace)
+  - [Sampling mode](./Sampling-mode)
   - [Snapshot size caveats](./Snapshot-size-caveats)
   - [Timer resolution configuration](./Timer-resolution-configuration)
 - For contributors
