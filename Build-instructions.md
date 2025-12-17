@@ -7,10 +7,10 @@ bash -c "sh <(curl -fsSL https://raw.githubusercontent.com/ocaml/opam/master/she
 opam init --bare
 ```
 
-2. Select the 4.14.0 OCaml compiler
+2. Select the 5.2.0 [OxCaml](https://oxcaml.org/) compiler
 
 ```sh
-opam switch create magic-trace 4.14.0
+opam switch create magic-trace 5.2.0+ox --repos ox=git+https://github.com/oxcaml/opam-repository.git,default
 eval $(opam env --switch=magic-trace)
 ```
 
@@ -22,7 +22,7 @@ cd magic-trace
 
 4. Install dependencies
 ```sh
-opam install ocamlformat.0.26.2
+opam install ocamlformat
 opam install ./magic-trace.opam --deps-only
 ```
 
