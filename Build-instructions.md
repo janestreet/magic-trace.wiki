@@ -7,7 +7,7 @@ bash -c "sh <(curl -fsSL https://raw.githubusercontent.com/ocaml/opam/master/she
 opam init --bare
 ```
 
-2. Select the 5.2.0 [OxCaml](https://oxcaml.org/) compiler
+2. Select the 5.2.0 OxCaml compiler
 
 ```sh
 opam switch create magic-trace 5.2.0+ox --repos ox=git+https://github.com/oxcaml/opam-repository.git,default
