@@ -6,12 +6,11 @@ Anyhow, before you start poking around the code you definitely want to make sure
 
 The entry point to magic-trace is in `src/trace.ml`.
 
-The code that shells out to perf and interprets perf output is in `src/perf_tool_backend.ml`. The reason why it's called a "backend" is because we hope to one day integrate with perf directly instead of shelling out to it. There is the start of that work available in `direct_backend/`, but it's incomplete and we don't even build that folder by default. So for now, we have exactly one backend, and it's the "perf_tool_backend".
+The code that shells out to perf and interprets perf output is in `src/perf_tool_backend.ml`. The reason why it's called a "backend" is because we hope to one day integrate with perf directly instead of shelling out to it. There is the start of that work available in `direct_backend/`, but it's incomplete and we don't even build that folder by default. So for now, we have exactly one backend, and it's the "perf_tool_backend". The code responsible for turning the textual output of `perf script` into the structured events we pass around internally lives in `src/perf_decode.ml`. The definition of the internal representation of events lives in `src/event.ml`.
 
-The code that turns the parsed perf output into a trace is in `src/trace_writer.ml`. It also happens to be where the logic that turns control flow into call stacks lives.
-
-`core/event.ml` contains the type definition of a parsed perf event. It's the data that's fed from the `perf_tool_backend` to the `trace_writer`.
+The code that turns these events into a trace is in `src/trace_writer.ml`. It also happens to be where the logic that turns control flow into call stacks lives.
+There is a new implementation of this stage that lives in `src/new_trace_writer.ml` and `src/trace_segment.ml`. It is still experimental at this time.
 
 `demo/` contains small self-contained example programs that you can test magic-trace with. Some of those examples don't generate reasonable traces yet, they're aspirational. `./demo/demo.c` should always look good.
 
-`lib/` contains `lib/magic_trace` which is an ocaml library that OCaml applications can use for "start" and "stop" trace markers.
+`lib/` contains `lib/magic_trace` which is an OCaml library that OCaml applications can use for "start" and "stop" trace markers.
